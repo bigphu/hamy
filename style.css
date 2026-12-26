@@ -1,0 +1,393 @@
+:root {
+  /* Font chữ */
+  --font-tieu-de: "Hahmlet", "Times New Roman", serif; /* tiêu đề, số năm */
+  --font-han: "Hahmlet", "Batang", serif; /* chữ Hàn */
+  --font-chu: "Be Vietnam Pro", Tahoma, Arial, sans-serif; /* nội dung */
+
+  /* Màu dùng cho cả trang */
+  --mau-chinh: rgb(160, 35, 65); /* đỏ: liên kết, số năm, chữ Hàn */
+  --mau-dam: rgb(25, 25, 25); /* tiêu đề */
+  --mau-chu: rgb(40, 40, 40); /* chữ thường */
+  --mau-chu-phu: rgb(85, 85, 85); /* thông tin phụ */
+  --mau-ke: rgb(225, 225, 225); /* đường kẻ mảnh */
+  --mau-vien: rgb(200, 200, 200); /* viền của biểu mẫu */
+  --mau-nen-hong: rgb(250, 243, 245); /* hàng tiêu đề của bảng */
+  --mau-trang: white; /* nền trang */
+
+  /* Ảnh bìa */
+  --mau-khung-hinh: rgb(15, 15, 18); /* dải đen của khung hình phim */
+  --mau-phu-de: rgb(255, 214, 138); /* phụ đề tiếng Hàn */
+
+  /* Phim mới nhất, lấy theo áp phích */
+  --mau-giay: rgb(250, 246, 239); /* nền */
+  --mau-giay-dam: rgb(233, 226, 213); /* dải nhạc phim */
+  --mau-giay-ke: rgb(206, 196, 180); /* đường kẻ */
+  --mau-giay-chu: rgb(95, 88, 80); /* thông tin phụ */
+  --mau-tim: rgb(90, 70, 160); /* tên giải và tên bài hát */
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-chu);
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--mau-chu);
+  background-color: var(--mau-trang);
+}
+
+h1, h2, h3 {
+  margin: 0;
+  font-family: var(--font-tieu-de);
+  line-height: 1.35;
+  color: var(--mau-dam);
+  font-weight: 600;
+}
+
+h1 {
+  margin-top: 28px;
+  font-size: 40px;
+}
+
+h2 {
+  font-size: 29px;
+}
+
+h3 {
+  font-size: 21px;
+}
+
+p {
+  margin: 8px 0;
+}
+
+a {
+  color: var(--mau-chinh);
+}
+
+a:hover {
+  color: var(--mau-dam);
+}
+
+/* Tên tiếng Hàn đi kèm tiêu đề và tên phim */
+.tieng_han {
+  display: inline-block;
+  font-family: var(--font-han);
+  font-size: 80%;
+  font-weight: 500;
+  color: var(--mau-chinh);
+}
+
+.khung {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Mỗi phần cách nhau bằng một đường kẻ mảnh */
+.phan {
+  margin-top: 44px;
+  padding-top: 40px;
+  border-top: 1px solid var(--mau-ke);
+}
+
+.mo_dau {
+  max-width: 720px;
+}
+
+/* ----- Đầu trang ----- */
+.dau_trang {
+  padding-top: 30px;
+  text-align: center;
+}
+
+.ten_trang {
+  font-family: var(--font-tieu-de);
+  font-size: 44px;
+  line-height: 1.2;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.menu {
+  margin: 18px 0 24px 0;
+  border-top: 1px solid var(--mau-dam);
+  border-bottom: 1px solid var(--mau-ke);
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+}
+
+.menu a {
+  color: var(--mau-chu);
+  padding: 11px 16px 8px 16px;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+  
+.menu a:hover {
+  color: var(--mau-chinh);
+  border-bottom: 2px solid var(--mau-chinh);
+}
+
+/* Ảnh bìa giống một khung hình phim: dải đen và phụ đề */
+.banner {
+  padding-top: 32px;
+  background-color: var(--mau-khung-hinh);
+}
+
+.anh_bia {
+  display: block;
+  width: 100%;
+}
+
+.phu_de span {
+  font-family: var(--font-han);
+  font-size: 16px;
+  color: var(--mau-phu-de);
+}
+
+.phu_de {
+  margin: 0;
+  padding: 14px 20px 18px 20px;
+  font-size: 16px;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--mau-trang);
+}
+
+/* ----- Sáu thể loại, ba mục trên một hàng ----- */
+.the_loai {
+  display: inline-block;
+  width: 32%;
+  min-width: 300px;
+  margin: 24px 1% 0 0;
+  vertical-align: top;
+}
+
+.the_loai img {
+  display: block;
+  width: 100%;
+  margin-bottom: 14px;
+}
+
+/* ----- Thuật ngữ ----- */
+.thuat_ngu {
+  display: inline-block;
+  width: 46%;
+  min-width: 300px;
+  margin: 10px 3.6% 14px 0;
+  vertical-align: top;
+}
+
+dt {
+  font-family: var(--font-tieu-de);
+  font-size: 21px;
+  color: var(--mau-dam);
+  font-weight: 600;
+}
+
+dd {
+  margin: 0;
+}
+
+/* ----- Phim nổi bật từng năm ----- */
+.so_nam {
+  margin: 0;
+  font-family: var(--font-tieu-de);
+  font-size: 30px;
+  line-height: 1.2;
+  color: var(--mau-chinh);
+  font-weight: 600;
+}
+
+.cac_nam {
+  margin: 0;
+  padding: 0;
+}
+
+.cac_nam li {
+  display: inline-block;
+  width: 47%;
+  min-width: 285px;
+  margin: 28px 1% 0 0;
+  padding: 18px 1.5% 0 0;
+  border-top: 1px solid var(--mau-ke);
+  vertical-align: top;
+}
+
+.cac_nam li:hover {
+  border-top: 1px solid var(--mau-chinh);
+}
+
+/* Phim mới nhất: áp phích bên trái, nền cùng màu giấy với áp phích */
+.moi_nhat {
+  margin-top: 24px;
+  background-color: var(--mau-giay);
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.moi_nhat p {
+  margin: 6px 0;
+}
+
+.anh_phim {
+  display: block;
+  width: 41%;
+  min-width: 290px;
+  object-fit: cover; /* kéo cao theo cột chữ mà không bị méo */
+  object-position: center bottom; /* nếu bị cắt thì vẫn giữ tên phim ở cuối áp phích */
+}
+
+/* Nhãn nhỏ phía trên: lí do phim được chọn, dải nhạc phim */
+.moi_nhat .nhan {
+  margin: 0 0 8px 0;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--mau-giay-chu);
+}
+
+.cot_phim_moi {
+  flex: 1;
+  min-width: 240px;
+  padding: 32px 26px 26px 26px;
+  box-sizing: border-box;
+}
+
+.moi_nhat .so_nam {
+  font-size: 60px;
+  line-height: 1;
+}
+
+.moi_nhat h3 {
+  margin-top: 14px;
+  font-size: 34px;
+  line-height: 1.25;
+}
+
+.moi_nhat .tieng_han {
+  font-size: 22px;
+}
+
+.moi_nhat .tom_tat {
+  margin: 16px 0;
+  font-size: 18px;
+}
+
+.moi_nhat .thong_tin {
+  color: var(--mau-giay-chu);
+}
+
+/* Hai giải thưởng đứng cạnh nhau */
+.giai {
+  display: inline-block;
+  width: 48%;
+  min-width: 165px;
+  margin: 22px 1% 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--mau-giay-ke);
+  vertical-align: top;
+}
+
+.moi_nhat .ten_giai {
+  font-family: var(--font-tieu-de);
+  font-size: 20px;
+  color: var(--mau-tim);
+  font-weight: 600;
+}
+
+/* Nhạc phim */
+.nhac_phim {
+  width: 100%; /* xuống hàng riêng bên dưới */
+  box-sizing: border-box;
+  padding: 20px 26px;
+  background-color: var(--mau-giay-dam);
+}
+
+.bai_hat {
+  display: inline-block;
+  width: 42%;
+  min-width: 230px;
+  vertical-align: middle;
+}
+
+.trinh_phat {
+  display: inline-block;
+  width: 56%;
+  min-width: 240px;
+  vertical-align: middle;
+}
+
+.nhac_phim .ten_bai {
+  margin: 0;
+  font-family: var(--font-han);
+  font-size: 26px;
+  line-height: 1.4;
+  color: var(--mau-tim);
+  font-weight: 500;
+}
+
+.nhac_phim audio {
+  display: block;
+  width: 100%;
+  height: 42px;
+}
+
+/* ----- Bảng ----- */
+table {
+  width: 100%;
+  margin-top: 16px;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 14px 12px 14px 0;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--mau-ke);
+}
+
+/* Bảng chủ nhân giải Daesang */
+.bang_giai {
+  margin-top: 44px;
+}
+
+caption {
+  padding-bottom: 10px;
+  font-family: var(--font-tieu-de);
+  font-size: 24px;
+  text-align: left;
+  color: var(--mau-dam);
+  font-weight: 600;
+}
+
+.bang_giai th, .bang_giai td {
+  padding: 9px 12px;
+}
+
+.bang_giai th {
+  color: var(--mau-chinh);
+}
+
+.bang_giai .tieu_de {
+  background-color: var(--mau-nen-hong);
+}
+
+
+.bang_giai .tieu_de th {
+  font-size: 15px;
+  color: var(--mau-chu-phu);
+}
+
+.nguon {
+  margin-top: 28px;
+}
+
+.bang_giai #trao_cho {
+  vertical-align: middle;
+}
+
+.bang_giai #giai_cao_nhat {
+  text-align: center;
+}
