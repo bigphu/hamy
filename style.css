@@ -1,45 +1,25 @@
-/* =========================================================
-   Trang "Thế giới K-Drama"
-   Các phần trong file theo đúng thứ tự trên trang:
-   1. Biến màu và font
-   2. Kiểu chung
-   3. Đầu trang và menu
-   4. Ảnh bìa
-   5. Thể loại
-   6. Thuật ngữ
-   7. Phim theo từng năm
-   8. Phim mới nhất (2026)
-   9. Bảng giải Daesang
-   ========================================================= */
-
-
-/* ===== 1. Biến màu và font ===== */
+/* ---------- Màu và font ---------- */
 :root {
-  /* Font chữ */
-  --font-tieu-de: "Bricolage Grotesque", "Trebuchet MS", sans-serif; /* tiêu đề, số năm */
-  --font-han: "Gowun Dodum", "Malgun Gothic", sans-serif; /* chữ Hàn */
-  --font-chu: "Nunito", Tahoma, Arial, sans-serif; /* nội dung */
+  --font-tieu-de: "Bricolage Grotesque", "Trebuchet MS", sans-serif;
+  --font-han: "Gowun Dodum", "Malgun Gothic", sans-serif;
+  --font-chu: "Nunito", Tahoma, Arial, sans-serif;
 
-  /* Màu chung */
-  --mau-chinh: rgb(160, 35, 65); /* đỏ: liên kết, số năm, chữ Hàn */
+  --mau-chinh: rgb(160, 35, 65); /* đỏ đậm, màu nhấn của trang */
   --mau-dam: rgb(25, 25, 25); /* tiêu đề */
   --mau-chu: rgb(40, 40, 40); /* chữ thường */
-  --mau-chu-phu: rgb(85, 85, 85); /* chữ phụ */
-  --mau-ke: rgb(225, 225, 225); /* đường kẻ mảnh */
-  --mau-nen-hong: rgb(250, 243, 245); /* hàng tiêu đề của bảng */
-  --mau-trang: white; /* nền trang */
+  --mau-chu-phu: rgb(85, 85, 85); /* chữ phụ, màu xám */
+  --mau-ke: rgb(225, 225, 225); /* đường kẻ */
+  --mau-vien: rgb(200, 200, 200); /* viền ô nhập */
 
-  /* Màu nền tối: ảnh bìa và phim mới nhất */
-  --mau-nen-toi: rgb(15, 15, 18); /* nền đen như màn ảnh */
-  --mau-nen-nhac: rgb(28, 28, 33); /* dải nhạc phim, sáng hơn nền đen một chút */
-  --mau-vang: rgb(255, 214, 138); /* màu nhấn: phụ đề, số năm 2026 */
-  --mau-chu-sang: rgb(240, 238, 232); /* chữ trên nền tối */
-  --mau-chu-mo: rgb(165, 162, 155); /* chữ phụ trên nền tối */
-  --mau-ke-toi: rgb(55, 55, 62); /* đường kẻ trên nền tối */
+  --mau-trang: white;
+  --mau-nen-hong: rgb(250, 243, 245); /* tiêu đề bảng */
+  --mau-nen-toi: rgb(15, 15, 18); /* đen như màn ảnh */
+  --mau-nen-nhac: rgb(28, 28, 33); /* đen nhạt hơn một chút */
+  --mau-vang: rgb(255, 214, 138); /* màu nhấn trên nền đen */
 }
 
 
-/* ===== 2. Kiểu chung ===== */
+/* ---------- Dùng chung cho cả trang ---------- */
 body {
   margin: 0;
   font-family: var(--font-chu);
@@ -58,8 +38,10 @@ h1, h2, h3 {
 }
 
 h1 {
-  margin-top: 28px;
-  font-size: 40px;
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--mau-chinh);
 }
 
 h2 {
@@ -82,26 +64,32 @@ a:hover {
   color: var(--mau-dam);
 }
 
-/* Khung giữa trang, rộng tối đa 1040px */
+/* Giữ nội dung ở giữa, không rộng quá 1040px */
 .khung {
   max-width: 1040px;
   margin: 0 auto;
   padding: 0 20px;
 }
 
-/* Mỗi phần lớn cách nhau bằng một đường kẻ mảnh */
+/* Các phần cách nhau bằng một đường kẻ mảnh */
 section {
   margin-top: 44px;
   padding-top: 40px;
   border-top: 1px solid var(--mau-ke);
 }
 
-/* Đoạn giới thiệu đầu mỗi phần, không quá rộng cho dễ đọc */
+/* Đoạn giới thiệu không nên quá dài một dòng */
 .mo_dau {
   max-width: 720px;
 }
 
-/* Tên tiếng Hàn đi kèm tiêu đề và tên phim */
+/* Chữ nhỏ, màu xám: tên tiếng Anh, diễn viên, nguồn... */
+.thong_tin {
+  font-size: 15px;
+  color: var(--mau-chu-phu);
+}
+
+/* Tên tiếng Hàn đặt cạnh tên tiếng Việt */
 .tieng_han {
   display: inline-block;
   font-family: var(--font-han);
@@ -110,18 +98,36 @@ section {
   color: var(--mau-chinh);
 }
 
+.so_nam {
+  margin: 0;
+  font-family: var(--font-tieu-de);
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--mau-chinh);
+}
 
-/* ===== 3. Đầu trang và menu ===== */
+/* Khối nền đen. Chỉ cần đổi màu ở đây,
+   chữ, liên kết và đường kẻ bên trong sẽ đổi theo. */
+.nen_toi {
+  --mau-chinh: var(--mau-vang);
+  --mau-dam: rgb(240, 238, 232);
+  --mau-chu: rgb(240, 238, 232);
+  --mau-chu-phu: rgb(165, 162, 155);
+  --mau-ke: rgb(55, 55, 62);
+  background-color: var(--mau-nen-toi);
+  color: var(--mau-chu);
+}
+
+
+/* ---------- Đầu trang và menu ---------- */
 header {
   padding-top: 30px;
   text-align: center;
 }
 
+/* Tên trang là liên kết nhưng không cần gạch chân */
 .ten_trang {
-  font-family: var(--font-tieu-de);
-  font-size: 44px;
-  font-weight: 800;
-  line-height: 1.2;
   text-decoration: none;
 }
 
@@ -146,7 +152,7 @@ nav a:hover {
 }
 
 
-/* ===== 4. Ảnh bìa: giống một khung hình phim có dải đen và phụ đề ===== */
+/* ---------- Ảnh bìa: dải đen và phụ đề như một cảnh phim ---------- */
 .banner {
   padding-top: 32px;
   background-color: var(--mau-nen-toi);
@@ -160,7 +166,6 @@ nav a:hover {
 .phu_de {
   margin: 0;
   padding: 14px 20px 18px 20px;
-  font-size: 16px;
   line-height: 1.5;
   text-align: center;
   color: var(--mau-trang);
@@ -173,7 +178,7 @@ nav a:hover {
 }
 
 
-/* ===== 5. Thể loại: ba mục trên một hàng ===== */
+/* ---------- Thể loại: ba mục một hàng ---------- */
 .the_loai {
   display: inline-block;
   width: 32%;
@@ -189,7 +194,7 @@ nav a:hover {
 }
 
 
-/* ===== 6. Thuật ngữ: hai mục trên một hàng ===== */
+/* ---------- Thuật ngữ: hai mục một hàng ---------- */
 .thuat_ngu {
   display: inline-block;
   width: 46%;
@@ -210,18 +215,102 @@ dd {
 }
 
 
-/* ===== 7. Phim theo từng năm: hai phim trên một hàng ===== */
-.so_nam {
-  margin: 0;
-  font-family: var(--font-tieu-de);
-  font-size: 30px;
-  font-weight: 800;
-  line-height: 1.2;
+/* ---------- Phim mới nhất (2026) ---------- */
+.moi_nhat {
+  margin-top: 24px;
+}
+
+/* Áp phích bên trái, chữ bên phải */
+.anh_phim {
+  display: inline-block;
+  width: 39%;
+  min-width: 260px;
+  margin: 32px 0 32px 32px;
+  vertical-align: top;
+}
+
+.cot_phim_moi {
+  display: inline-block;
+  width: 48%;
+  min-width: 260px;
+  margin-left: 3%;
+  padding: 32px 32px 32px 0;
+  vertical-align: top;
+}
+
+/* Dòng chữ nhỏ trên số năm */
+.nhan {
+  font-size: 14px;
+  font-weight: 700;
   color: var(--mau-chinh);
 }
 
-.cac_nam {
+/* Phim nổi bật nên số năm và tên phim to hơn */
+.moi_nhat .so_nam {
+  font-size: 56px;
+  line-height: 1;
+}
+
+.moi_nhat h3 {
+  margin-top: 12px;
+  font-size: 34px;
+}
+
+/* Hai giải thưởng đứng cạnh nhau */
+.giai {
+  display: inline-block;
+  width: 45%;
+  min-width: 165px;
+  margin: 20px 3% 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--mau-ke);
+  vertical-align: top;
+}
+
+.ten_giai {
+  font-family: var(--font-tieu-de);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* Nhạc phim: tên bài bên trái, trình phát bên phải */
+.nhac_phim {
+  padding: 18px 28px;
+  background-color: var(--mau-nen-nhac);
+}
+
+.bai_hat {
+  display: inline-block;
+  width: 42%;
+  min-width: 230px;
+  vertical-align: middle;
+}
+
+.ten_bai {
   margin: 0;
+  font-family: var(--font-han);
+  font-size: 24px;
+  line-height: 1.4;
+}
+
+.trinh_phat {
+  display: inline-block;
+  width: 56%;
+  min-width: 240px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+audio {
+  display: block;
+  width: 100%;
+  height: 40px;
+}
+
+
+/* ---------- Phim các năm trước: hai phim một hàng ---------- */
+.cac_nam {
+  margin: 0 0 44px 0;
   padding: 0;
 }
 
@@ -240,136 +329,9 @@ dd {
 }
 
 
-/* ===== 8. Phim mới nhất (2026): nền tối, áp phích trái, chữ phải ===== */
-.moi_nhat {
-  margin-top: 24px;
-  background-color: var(--mau-nen-toi);
-  color: var(--mau-chu-sang);
-}
-
-.moi_nhat p {
-  margin: 6px 0;
-}
-
-/* Áp phích và cột chữ đặt cạnh nhau, mép trên thẳng hàng */
-.anh_phim {
-  display: inline-block;
-  width: 39%;
-  min-width: 260px;
-  margin: 32px 0 32px 32px;
-  vertical-align: top;
-}
-
-.cot_phim_moi {
-  display: inline-block;
-  width: 48%;
-  min-width: 260px;
-  margin-left: 3%;
-  padding: 32px 32px 32px 0;
-  vertical-align: top;
-}
-
-/* Dòng nhỏ phía trên: lí do phim được chọn */
-.moi_nhat .nhan {
-  margin: 0 0 10px 0;
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--mau-vang);
-}
-
-.moi_nhat .so_nam {
-  font-size: 56px;
-  line-height: 1;
-  color: var(--mau-vang);
-}
-
-.moi_nhat h3 {
-  margin-top: 12px;
-  font-size: 34px;
-  line-height: 1.25;
-  color: var(--mau-chu-sang);
-}
-
-/* Tên tiếng Hàn xuống dòng riêng dưới tên phim */
-.moi_nhat h3 .tieng_han {
-  display: block;
-  margin-top: 4px;
-  font-size: 22px;
-  color: var(--mau-vang);
-}
-
-.moi_nhat .tom_tat {
-  margin: 16px 0;
-  font-size: 17px;
-}
-
-.moi_nhat .thong_tin {
-  color: var(--mau-chu-mo);
-}
-
-/* Hai giải thưởng đứng cạnh nhau */
-.giai {
-  display: inline-block;
-  width: 45%;
-  min-width: 165px;
-  margin: 20px 3% 0 0;
-  padding-top: 12px;
-  border-top: 1px solid var(--mau-ke-toi);
-  vertical-align: top;
-}
-
-.ten_giai {
-  font-family: var(--font-tieu-de);
-  font-size: 18px;
-  font-weight: 600;
-}
-
-/* Dải nhạc phim ở cuối khối: tên bài bên trái, trình phát bên phải */
-.nhac_phim {
-  padding: 18px 28px;
-  background-color: var(--mau-nen-nhac);
-}
-
-.bai_hat {
-  display: inline-block;
-  width: 42%;
-  min-width: 230px;
-  vertical-align: middle;
-}
-
-.trinh_phat {
-  display: inline-block;
-  width: 56%;
-  min-width: 240px;
-  vertical-align: middle;
-}
-
-.moi_nhat .ten_bai {
-  margin: 0;
-  font-family: var(--font-han);
-  font-size: 24px;
-  line-height: 1.4;
-}
-
-audio {
-  display: block;
-  width: 100%;
-  height: 40px;
-}
-
-.nhac_phim a {
-  color: var(--mau-vang);
-}
-
-.nhac_phim a:hover {
-  color: var(--mau-chu-sang);
-}
-
-
-/* ===== 9. Bảng giải Daesang ===== */
+/* ---------- Bảng ---------- */
 table {
   width: 100%;
-  margin-top: 44px;
   border-collapse: collapse;
 }
 
@@ -393,7 +355,7 @@ th {
   color: var(--mau-chinh);
 }
 
-/* Hai hàng tiêu đề trên cùng */
+/* Hai hàng tiêu đề của bảng giải Daesang */
 .tieu_de {
   background-color: var(--mau-nen-hong);
 }
@@ -401,17 +363,144 @@ th {
 .tieu_de th {
   font-size: 15px;
   color: var(--mau-chu-phu);
-}
-
-#trao_cho {
   vertical-align: middle;
 }
 
-#giai_cao_nhat {
-  text-align: center;
-}
-
-/* Dòng ghi nguồn dưới bảng */
 .nguon {
   margin-top: 28px;
+}
+
+
+/* ---------- Phim kinh điển ---------- */
+iframe {
+  display: block;
+  width: 100%;
+  margin-top: 14px;
+  border: none;
+}
+
+/* Các phần dưới đây dùng cho trang trong thư mục the_loai */
+
+/* Thanh chọn thể loại */
+.the_chon {
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--mau-ke);
+}
+
+.the_chon a {
+  display: inline-block;
+  margin-right: 16px;
+  padding: 8px 20px 8px 0;
+  border-bottom: 3px solid transparent;
+  line-height: 1.4;
+  color: var(--mau-chu-phu);
+  text-decoration: none;
+}
+
+.the_chon a:hover {
+  border-bottom: 3px solid var(--mau-ke);
+  color: var(--mau-dam);
+}
+
+.the_chon span {
+  font-family: var(--font-han);
+  font-size: 14px;
+}
+
+/* Thể loại đang xem, giữ màu đỏ cả khi rê chuột vào */
+.the_chon .dang_chon,
+.the_chon .dang_chon:hover {
+  border-bottom: 3px solid var(--mau-chinh);
+  color: var(--mau-chinh);
+}
+
+/* Bảng phim: cột năm ở bên trái, các hàng thưa hơn */
+.bang_phim th,
+.bang_phim td {
+  padding: 20px 16px 20px 0;
+}
+
+.bang_phim th {
+  width: 90px;
+}
+
+
+/* ---------- Biểu mẫu đề xuất phim ---------- */
+form {
+  margin: 8px 0 60px 0;
+}
+
+/* Mỗi nhóm câu hỏi chỉ có đường kẻ ở trên, không đóng khung */
+fieldset {
+  margin: 28px 0 0 0;
+  padding: 8px 0 4px 0;
+  border: none;
+  border-top: 1px solid var(--mau-ke);
+}
+
+legend {
+  padding: 0 12px 0 0;
+  font-family: var(--font-tieu-de);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--mau-dam);
+}
+
+/* Mỗi dòng có nhãn bên trái, ô nhập bên phải */
+.dong {
+  margin: 12px 0;
+}
+
+.dong label {
+  display: inline-block;
+  width: 150px;
+}
+
+.dong input,
+.dong select,
+textarea {
+  width: 320px;
+  padding: 8px 10px;
+  box-sizing: border-box; /* để các ô rộng đúng bằng nhau */
+  border: 1px solid var(--mau-vien);
+  background-color: var(--mau-trang);
+  font-family: var(--font-chu);
+  font-size: 16px;
+  color: var(--mau-chu);
+}
+
+textarea {
+  width: 100%;
+}
+
+.cau_hoi {
+  margin: 18px 0 6px 0;
+  font-weight: 600;
+}
+
+/* Chừa khoảng trống giữa các lựa chọn */
+.lua_chon label {
+  margin: 0 22px 0 4px;
+}
+
+.nut_gui {
+  margin-top: 28px;
+  padding: 12px 28px;
+  border: none;
+  background-color: var(--mau-chinh);
+  color: var(--mau-trang);
+  font-family: var(--font-chu);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.nut_gui:hover {
+  background-color: var(--mau-dam);
+}
+
+
+/* ---------- Cuối trang ---------- */
+footer {
+  padding: 28px 20px 36px 20px;
+  text-align: center;
 }
