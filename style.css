@@ -112,7 +112,9 @@ a:hover {
   margin: 18px 0 24px 0;
   border-top: 1px solid var(--mau-dam);
   border-bottom: 1px solid var(--mau-ke);
+  width: 100%;
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 24px;
 }
